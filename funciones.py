@@ -91,6 +91,17 @@ def ver_cuenta(pedido, total, tiempo):
         else:
             print("opcion no valida")
 
+def guardar_orden(pedido, total, tiempo):
+    with open("orden.txt", "w") as archivo:
+        archivo.write("--------------------\n")
+        archivo.write("Su orden\n")
+        archivo.write("--------------------\n")
+        archivo.write(pedido_cliente(pedido) + "\n")
+        archivo.write("--------------------\n")
+        archivo.write(f"Total a pagar (con propina): {total:g} mxn\n")
+        archivo.write(f"Tiempo de espera: {tiempo} minutos\n")
+        archivo.write("--------------------\n")
+
 def ver_menu():
     menu = """
         ------

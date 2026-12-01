@@ -21,6 +21,7 @@ while True:
                 print ("Su total al pagar serian", f"{total:g}", "mxn") 
                 print("El tiempo de espera sera de", tiempo, "minutos")
                 f.ver_cuenta(pedido, total, tiempo)
+                f.guardar_orden(pedido, total, tiempo)
                 exit()
                 
             elif opcionz.lower() == "no":
@@ -39,6 +40,7 @@ while True:
         print ("Su total al pagar serian", f"{total:g}", "mxn") 
         print("El tiempo de espera sera de", tiempo, "minutos")
         f.ver_cuenta(pedido, total, tiempo)
+        f.guardar_orden(pedido, total, tiempo)
         exit()
 
     elif opcion.lower() == "salir":
