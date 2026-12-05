@@ -16,11 +16,13 @@ def ordenar_platillos(nombre, cantidad):
         tiempo = 8
     return (precio * cantidad), (tiempo), nombre
 
+
 def total_tiempo(plato):
     suma = 0
     tiempos = []
     pedido = []
-    platillos_validos = ["chilaquiles", "pozole", "enchiladas", "tacos", "quesadillas"]
+    platillos_validos = ["chilaquiles", "pozole", "enchiladas", "tacos",
+                         "quesadillas"]
     if plato == "nada":
         suma = 0
         tiempo_espera = 0
@@ -35,42 +37,48 @@ def total_tiempo(plato):
             pedido.append(orden)
             suma = suma + total
             tiempos.append(tiempo)
-        plato = input("¿Algo más? (introducir nombre del platillo sin mayusculas / nada): ")
+        plato = input(
+            "¿Algo más? (introducir nombre del platillo "
+            "sin mayusculas / nada): ")
 
     if len(pedido) == 0:
         return 0, 0, pedido
-    
+
     while True:
         opcion_propina = input("¿Desea agregar propina? (si/no): ")
         if opcion_propina.lower() == "si":
-            propina = float(input("¿Que porcenjate de propina? (solo el numero): "))
-            propina = propina/100
+            propina = float(
+                input("¿Que porcenjate de propina? (solo el numero): "))
+            propina = propina / 100
             propina = 1 + propina
             break
         elif opcion_propina.lower() == "no":
             propina = 1
             break
-        else: 
+        else:
             print("opcion no valida")
-             
+
     suma = suma * propina
     tiempo_espera = max(tiempos)
     return suma, tiempo_espera, pedido
+
 
 def ver_orden(plato, cantidad):
     total, tiempo, nombre = ordenar_platillos(plato, cantidad)
     orden = [total, nombre]
     return orden
 
+
 def pedido_cliente(pedido):
     lista = []
-    for i in range (len(pedido)):
+    for i in range(len(pedido)):
         nombre = pedido[i][1]
         numero = pedido[i][0]
         cuenta = (f"Total de: {nombre} fue de {numero}")
         lista.append(cuenta)
     final = '\n'.join(lista)
     return final
+
 
 def ver_cuenta(pedido, total, tiempo):
     while True:
@@ -91,6 +99,7 @@ def ver_cuenta(pedido, total, tiempo):
         else:
             print("opcion no valida")
 
+
 def guardar_orden(pedido, total, tiempo):
     with open("orden.txt", "w") as archivo:
         archivo.write("--------------------\n")
@@ -102,33 +111,48 @@ def guardar_orden(pedido, total, tiempo):
         archivo.write(f"Tiempo de espera: {tiempo} minutos\n")
         archivo.write("--------------------\n")
 
-def ver_menu():
-    menu = """
-        ------
-        Chilaquiles
-        Costo: $90
-        Totopos cubiertos de salsa roja o verde con pollo, crema y queso
-        Tiempo de espera: 10 minutos
-        ------
-        Pozole
-        Costo: $150
-        Pozole grande surtido
-        Tiempo de espera: 20 minutos
-        ------
-        Enchiladas
-        Costo: $120
-        Tortillas rellenas de pollo bañadas en salsa roja, acompañadas de crema y queso
-        Tiempo de espera: 15 minutos
-        ------
-        Tacos al Pastor
-        Costo: $100
-        Tacos de carne al pastor acompañados de cebolla, cilantro y piña
-        Tiempo de espera: 12 minutos
-        ------
-        Quesadillas
-        Costo: $80
-        Tortillas de harina rellenas de queso y acompañadas de guacamole y salsa
-        Tiempo de espera: 8 minutos  
 
-        """
+def leer_orden():
+    try:
+        with open("orden.txt", "r") as archivo:
+            return archivo.read()
+    except FileNotFoundError:
+        return "Todavia no hay ninguna orden registrada"
+
+
+def ver_menu():
+    menu = (
+        "\n"
+        "        ------\n"
+        "        Chilaquiles\n"
+        "        Costo: $90\n"
+        "        Totopos cubiertos de salsa roja o verde con pollo, "
+        "crema y queso\n"
+        "        Tiempo de espera: 10 minutos\n"
+        "        ------\n"
+        "        Pozole\n"
+        "        Costo: $150\n"
+        "        Pozole grande surtido\n"
+        "        Tiempo de espera: 20 minutos\n"
+        "        ------\n"
+        "        Enchiladas\n"
+        "        Costo: $120\n"
+        "        Tortillas rellenas de pollo bañadas en salsa roja, "
+        "acompañadas de crema y queso\n"
+        "        Tiempo de espera: 15 minutos\n"
+        "        ------\n"
+        "        Tacos al Pastor\n"
+        "        Costo: $100\n"
+        "        Tacos de carne al pastor acompañados de cebolla, "
+        "cilantro y piña\n"
+        "        Tiempo de espera: 12 minutos\n"
+        "        ------\n"
+        "        Quesadillas\n"
+        "        Costo: $80\n"
+        "        Tortillas de harina rellenas de queso y acompañadas "
+        "de guacamole y salsa\n"
+        "        Tiempo de espera: 8 minutos  \n"
+        "\n"
+        "        "
+    )
     return menu
